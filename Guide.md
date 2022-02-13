@@ -127,4 +127,4 @@ System.out.println(structure); // Prints the structure as shown above.
 
 
 ## That's it.
-Now you have mastered the color base. It's time to contribute to this project now.
+Now you have mastered the cloremDB. It's time to contribute to this project now.
