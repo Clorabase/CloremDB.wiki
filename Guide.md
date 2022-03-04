@@ -109,14 +109,7 @@ This will result in a structure like this:-
 }
 ```
 
-## Quering database
-You can also query data from the database as you do in Sqllite. You can run queries on nodes with some conditions. To query, you first need to go on the parent node of the child you wish to Query. For example, if I have to get the name of the user whose username is "weshubh" then, I have to call queries on the "contributor" node.
 
-```java
-List<String> list1 = node.query().whereContains("instagram", "shub");
-List<String> list2 = node.query().whereGreater("age", 18); // Hypothetical example
-```
-This will return you a list of nodes names that Satisfy the given condition. In this case, list1 will only contain `Shubam`.
 
 ## Preview your database
 You can also see the structure of the database in the form of JSON. To get this JSON string, use `getDatabaseAsJson()` method of the database class.
