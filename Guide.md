@@ -109,6 +109,107 @@ This will result in a structure like this:-
 }
 ```
 
+## Quering database
+You can also query data from the database as you do in Sqllite. You can run queries on nodes with some conditions. There are 2 types of queries,
+
+### Simple query
+In this type of query, you first need to go on the parent node of the child you wish to Query. For example, if I have to get the name of the user whose username is "weshubh" then, I have to call a query on the "contributor" node.
+
+```java
+List<String> list1 = node.query().whereContains("instagram", "shub"); // [shubam]
+List<String> list2 = node.query().whereGreater("age", 18); // Hypothetical example
+```
+Use this query when you know the grandparent node (contributor in this case) of the data and your data node has an extra wrapper node.
+
+### Big query
+This query is used for sorting complex data structures. In this type of query, **Given a node**, you can find any node under it doesn't matter how deeply nested it is. To use this query, create an object of it passing the node from where to start querying data. The data must be inside of this node or the parent of data must be inherited from the node which you have passed.
+**Example:**
+```java
+BigQuery query = new BigQuery(contributor);
+Node[] nodes = query.where(map -> ((String) map.getOrDefault("instagram", "")).startsWith("@"));
+```
+Here contributor is our `contributor` node (You can also pass parent or parent-of-parent of contributor node). This will bring all the nodes which have their Instagram username starting with *'@'*.
+
+Use this query, when your data does not have an extra wrapper node and is deeply nested. You don't need to go to the grandparent node for querying data, you can start from anywhere. This will return you exact nodes which meet the condition and contain required data.
+
+
+### When to use what?
+If your query is linear and you know the grandparent node of the querying node, you should use **Simple query**.
+If your query is non-linear or even linear and the node does not have an extra wrapper, then you must use **Big query**.
+
+Consider the following data **structure**:
+```JSON
+"posts1": {
+    "stats": {
+      "views" : 500,
+      "likes" : 250,
+      "shares": 170,
+    },
+    "isReel":true,
+    "tags" : ["nosql","databases","clorabase","clorem"]
+},
+"posts2": {
+    "stats": {
+      "views" : 2000,
+      "likes" : 400,
+      "shares": 750,
+    },
+    "isReel":false,
+    "tags" : ["java","query","sorting"]
+}
+```
+Here, each post has an extra 'stats' node that wraps the whole data and also we know their grandparent node (root in this case). We want to query posts whose likes are greater than 500. So we will use **simple query** in this case.
+```java
+List<String> nodes = root.query().whereGreater("stats/views", 500); // returns [post2]
+for (String node : nodes) {
+    Node post = root.node(node);
+    // TODO user...
+}
+```
+And if the structure was like:
+```JSON
+"posts": {
+ "posts1": {
+    "views" : 500,
+    "likes" : 250,
+    "shares": 170,
+    "isReel":true,
+    "tags" : ["nosql","databases","clorabase","clorem"]
+  },
+ "posts2": {
+    "stats": {
+      "video": {
+         "views" : 2000,
+         "likes" : 400,
+         "shares": 750,
+         "id":45653466462
+      },
+      "comment": {
+         "views" : 20,
+         "likes" : 8,
+         "id":87622335565
+      }
+    },
+    "isReel":false,
+    "tags" : ["java","query","sorting"]
+  }
+}
+```
+As you can see, this is a non-linear data structure (Each post has a different no. of nested nodes). In post1, data is located in "*/post1*" and "*/post2/stats/video*" in post2. So we have to use **Big query** in this case.
+**Example**:
+```java
+BigQuery query = new BigQuery(posts);
+Node[] nodes = query.where(map -> ((boolean) map.getOrDefault("isReal",true));
+```
+These nodes are the exact nodes that meet the condition. In this case, it will include the video node present in post1.
+
+#### Conslution
+If you have linear data and know grandparent node, use **Simple query** else use **Big query**.
+The big query is a little slower than a Simple query but it can find any nested node from the root of the database.
+If you are using a Big query on non-linear data, you should include a unique identifier like id, parent name, etc. in the node.
+
+
+
 
 
 ## Preview your database
@@ -120,4 +221,4 @@ System.out.println(structure); // Prints the structure as shown above.
 
 
 ## That's it.
-Now you have mastered the cloremDB. It's time to contribute to this project now.
+Now you have mastered the cloremDB. It's time to contribute to this project now. Any queries? see the [clorem](https://stackoverflow.com/questions/tagged/clorem) tag on StackOverflow
