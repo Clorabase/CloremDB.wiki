@@ -12,12 +12,14 @@ It would be best if you see [JavaDocs]() and acknowledgment first before diving 
 
 
 ## Initializing database
-To initialize database, call static `getInstance()` method of class `Clorem`. This will initialize the database with the provided name and then return a singleton instance of the class.
+To initialize database, call static `getInstance()` method of class `Clorem`. This will initialize the database with the provided name and then return a singleton instance of the class. 
 **Example:**
 ```java
-Node root = Clorem.getInstance(this,"demoDB").getDatabase();
+Node root = Clorem.getInstance(databaseDir,"demoDB").getDatabase();
 ```
-This `getDatabase()` return root node of the database. You can also use `enableEncoding(true)` on the `instance` of the class (Clorabase) to enable data encoding (Base64) in the database (Thin security layer).
+This `getDatabase()` return root node of the database.
+
+**Note:** For android, you must pass `context.getDataDir()` or any other application private writable direcotry.
 
 
 ## CRUD operations
@@ -60,10 +62,10 @@ String string = root.node("newNode").getString("key", null); // returns data fro
 ```
 
 #### Delete
-Deleting is also as easy as deleting a file using file object. Just call `delete()` method on the node or on the database to delete it respectively.
+You can delete any node which is a direct child of the parent one. Like to delete a node 'A' , you need to call `delete("A")` from its parent node.
 **Example**:
 ```java
-newNode.delete() // To delete this node & its content.
+newNode.delete("nodeA") // To delete this nodeA & its content.
 db.delete() // deletes the whole database.
 ```
 
@@ -215,7 +217,7 @@ If you are using a Big query on non-linear data, you should include a unique ide
 ## Preview your database
 You can also see the structure of the database in the form of JSON. To get this JSON string, use `getDatabaseAsJson()` method of the database class.
 ```java
-String structure = Clorem.getInstance(this,"demoDB").getDatabaseAsJson();
+String structure = db.getDatabaseAsJson();
 System.out.println(structure); // Prints the structure as shown above.
 ```
 
