@@ -8,7 +8,7 @@ After this guide, I guarantee,  you will never be required to see the documentat
 - [Querying data](#quering-database)
 - [Preview database](#preview-your-database)
 
-It would be best if you see [JavaDocs]() and acknowledgment first before diving into the guide. Anyway, let's get started.
+It would be best if you see [JavaDocs](https://errorxcode.github.io/docs/clorem/index.html) and acknowledgment first before diving into the guide. Anyway, let's get started.
 
 
 ## Initializing database
