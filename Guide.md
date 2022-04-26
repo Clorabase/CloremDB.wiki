@@ -35,13 +35,12 @@ root.put("key3",value3);
 
 root.commit(); // This is important
 ```
-**Note*** : You have to call `commit()` after putting values. Otherwise, no data would be committed to the database. No need to call this every time, just call at the last lifecycle of your activity.
+**Note*** : You have to call `commit()` after putting values. Otherwise, no data would be committed to the database. Avoid calling commit() frequently, try to call it in the **last** (before your program exits) or in `onStop()` in case of **android**
 
 
 To save an object, pass that object in the `put()` method like **this**:
 ```
 root.put("user1",new User("Rahil",15,true));
-root.commit();
 ```
 
 To create/get a node use, `node()` method. This will return you that new node instance.
@@ -115,7 +114,7 @@ This will result in a structure like this:-
 You can also query data from the database as you do in Sqllite. You can run queries on nodes with some conditions. There are 2 types of queries,
 
 ### Simple query
-In this type of query, you first need to go on the parent node of the child you wish to Query. For example, if I have to get the name of the user whose username is "weshubh" then, I have to call a query on the "contributor" node.
+In this type of query, you first need to go on the grandparent node of the child you wish to Query. For example, if I have to get the name of the user whose username is "weshubh" then, I have to call a query on the "contributor" node.
 
 ```java
 List<String> list1 = node.query().whereContains("instagram", "shub"); // [shubam]
@@ -132,7 +131,7 @@ Node[] nodes = query.where(map -> ((String) map.getOrDefault("instagram", "")).s
 ```
 Here contributor is our `contributor` node (You can also pass parent or parent-of-parent of contributor node). This will bring all the nodes which have their Instagram username starting with *'@'*.
 
-Use this query, when your data does not have an extra wrapper node and is deeply nested. You don't need to go to the grandparent node for querying data, you can start from anywhere. This will return you exact nodes which meet the condition and contain required data.
+Use this query, when your data does not have an extra wrapper node and is deeply nested. You don't need to go to the grandparent node for querying data, you can start from anywhere. This will return you exact nodes which meet the condition and contain the required data.
 
 
 ### When to use what?
