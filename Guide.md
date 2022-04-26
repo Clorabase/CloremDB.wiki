@@ -7,6 +7,7 @@ After this guide, I guarantee,  you will never be required to see the documentat
 - [Example](#example)
 - [Querying data](#quering-database)
 - [Preview database](#preview-your-database)
+- [Handling errors](#handling-errors)
 
 It would be best if you see [JavaDocs](https://errorxcode.github.io/docs/clorem/index.html) and acknowledgment first before diving into the guide. Anyway, let's get started.
 
@@ -210,9 +211,6 @@ The big query is a little slower than a Simple query but it can find any nested 
 If you are using a Big query on non-linear data, you should include a unique identifier like id, parent name, etc. in the node.
 
 
-
-
-
 ## Preview your database
 You can also see the structure of the database in the form of JSON. To get this JSON string, use `getDatabaseAsJson()` method of the database class.
 ```java
@@ -220,6 +218,8 @@ String structure = db.getDatabaseAsJson();
 System.out.println(structure); // Prints the structure as shown above.
 ```
 
+## Handling errors
+If you get into an error/exception (mostly runtime), you can get the reason for the exception using `getReason()` method. Check **Reasons** ENUM for all reasons.
 
 ## That's it.
 Now you have mastered the cloremDB. It's time to contribute to this project now. Any queries? see the [clorem](https://stackoverflow.com/questions/tagged/clorem) tag on StackOverflow
