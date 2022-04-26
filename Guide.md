@@ -39,10 +39,13 @@ root.commit(); // This is important
 **Note*** : You have to call `commit()` after putting values. Otherwise, no data would be committed to the database. Avoid calling commit() frequently, try to call it in the **last** (before your program exits) or in `onStop()` in case of **android**
 
 
-To save an object, pass that object in the `put()` method like **this**:
+To save an object or a list, pass that object/list in the `put()` method like **this**:
 ```
 root.put("user1",new User("Rahil",15,true));
+root.put("list1",playersList);
+root.put(mapOfData)
 ```
+**Note:** Any changes made, before committing, to the objects or list that are passed in `put()` method gets reflected in the database automatically
 
 To create/get a node use, `node()` method. This will return you that new node instance.
 **Example**:
@@ -59,6 +62,7 @@ To read a value from the database, first, go into that node & then call `getX()`
 ```java
 String string = root.getString("key", null); // returns data from root node
 String string = root.node("newNode").getString("key", null); // returns data from "newNode" node
+Map<String,Object> data = root.getData();  // Gets all the key-value mappings in the form of *Map*
 ```
 
 #### Delete
@@ -66,6 +70,7 @@ You can delete any node which is a direct child of the parent one. Like to delet
 **Example**:
 ```java
 newNode.delete("nodeA") // To delete this nodeA & its content.
+newNode.removeItem("list1",5);  // To remove a particular item from the list
 db.delete() // deletes the whole database.
 ```
 
