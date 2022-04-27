@@ -139,6 +139,45 @@ Here contributor is our `contributor` node (You can also pass parent or parent-o
 
 Use this query, when your data does not have an extra wrapper node and is deeply nested. You don't need to go to the grandparent node for querying data, you can start from anywhere. This will return you exact nodes which meet the condition and contain the required data.
 
+### Custom SQL-like query
+You can also create queries somewhat from SQL queries. For example, to list all the nodes which have *age* > 18, the query would be like this:
+`Where age > 18`. Now pass this to `node.query().fromQuery(String)` method. ***This must also be called from grandparent node** i.e *contributors* in this case.
+
+The syntax for the query is : **Where {property} {comparator} {value} limit {number}** where,
+
+**property** is the field on which you have to query data. This can be any field of the node
+
+**comparator** is the relational operation criteria for checking the value against. Valid options are ***< , > , = , contains***
+
+**value** is the value by which to check against. This is a number for the *numeric* field and a string for the *alphabetic* field
+
+**number** The max no. of results you want to retrieve. This is optional (leave the 'limit' onwards blank)
+
+#### Example
+To get users  whose Instagram username contains 'a' in it : 
+```java
+String query = "where instagram contains '@' limit 2";
+List<Node> nodes = contributorNode.query().fromQuery(query);
+
+for (Node node : nodes) {
+    System.out.println(node.getData());
+}
+```
+This will result in output somewhat like this:
+```json
+    "Anas": {
+      "github": "@anas43950",
+      "website": "x-code.ml",
+      "instagram": "anas.ansari46"
+    },
+    "Shubam": {
+      "github": "@shubhamp98",
+      "website": "shubhamp98.github.io",
+      "instagram": "@weshubh"
+    }
+```
+
+This will only bring us **Node** of *Anas* and *Shubam* because we have limited the result to 2.
 
 ### When to use what?
 If your query is linear and you know the grandparent node of the querying node, you should use **Simple query**.
