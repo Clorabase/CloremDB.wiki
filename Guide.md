@@ -153,6 +153,34 @@ The syntax for the query is : **Where {property} {comparator} {value} limit {num
 
 **number** The max no. of results you want to retrieve. This is optional (leave the 'limit' onwards blank)
 
+Consider the following database:
+```JSON
+{
+  "users": {
+    "user1": {
+      "name": "John",
+      "age": 30,
+      "is_married": false
+    },
+    "user2": {
+      "name": "Mary",
+      "age": 25,
+      "is_married": true
+    },
+    "user3": {
+      "name": "Mike",
+      "age": 27,
+      "is_married": false
+    }
+  }
+}
+```
+The followings are the different types of queries on the basis of criteria,
+- To get all the users who are older than 25: `where age > 25`
+- To get 1 unmarried user : `where is_married = false limit 1`
+- To get users whose names contain 'M': `where name contains 'M'`
+- To get a user whose name is 'Jhon': `where name = 'John'`
+
 #### Example
 To get users  whose Instagram username contains 'a' in it : 
 ```java
